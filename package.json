@@ -1,0 +1,47 @@
+{
+  "name": "stencil-print-tiler",
+  "version": "1.0.0",
+  "description": "Zero-dependency true-size print tiling geometry, 300 DPI pixel scaling, 50 mm physical calibration ruler SVG, and minimum thermal-transfer line-width calculator for tattoo stencils and multi-sheet posters.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "tattoo-stencil",
+    "stencil",
+    "print-tiling",
+    "poster-tiling",
+    "true-size",
+    "300dpi",
+    "thermal-printer",
+    "calibration-ruler",
+    "svg",
+    "pdf",
+    "a4",
+    "us-letter",
+    "zero-dependencies"
+  ],
+  "author": "Stenciline <support@stenciline.com>",
+  "license": "MIT",
+  "homepage": "https://stenciline.com/print",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stenciline/stencil-print-tiler.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
