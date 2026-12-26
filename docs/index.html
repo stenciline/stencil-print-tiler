@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>stencil-print-tiler — True-Size Tattoo Stencil Print Tiling &amp; 50 mm Calibration Ruler</title>
+  <meta name="description" content="Interactive demo of stencil-print-tiler: calculate exact cm/in multi-sheet A4/Letter/Legal tattoo stencil print grids, 300 DPI pixel sizes, 0.5 mm thermal line safety, and a 50 mm physical verification ruler SVG." />
+  <link rel="canonical" href="https://stenciline.github.io/stencil-print-tiler/" />
+  <style>
+    :root { --bg: #faf9f7; --card: #ffffff; --ink: #171717; --muted: #57534e; --line: #e7e5e4; --accent: #b45309; --ok: #15803d; --warn: #b91c1c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 64px; }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 20px; margin-bottom: 28px; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; }
+    h1 { margin: 8px 0 10px; font-size: clamp(24px, 4vw, 34px); line-height: 1.2; }
+    .lead { color: var(--muted); max-width: 720px; margin: 0 0 16px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { display: inline-block; padding: 9px 15px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+    .btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+    h2 { font-size: 18px; margin: 0 0 12px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1px solid #d6d3d1; border-radius: 6px; font-size: 14px; background: #fff; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; background: #f5f5f4; padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-wrap; }
+    .sheet-preview { display: grid; gap: 6px; margin-top: 14px; }
+    .tile { border: 1.5px dashed #78716c; border-radius: 6px; padding: 10px 8px; text-align: center; font-size: 12px; font-family: ui-monospace, monospace; background: #fafaf9; }
+    .ruler-box { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow-x: auto; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    footer a { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Open-Source Utility · MIT License</div>
+      <h1>stencil-print-tiler</h1>
+      <p class="lead">
+        Zero-dependency JavaScript geometry engine for <strong>true-size tattoo stencil printing</strong>: auto portrait/landscape multi-sheet poster tiling (A4 / US Letter / US Legal / 8.5&times;14 thermal paper), <code>300 DPI</code> pixel math, <code>0.5 mm</code> thermal line-width checks, and a 50 mm physical calibration ruler SVG.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://stenciline.com/print">Open Full True-Size Stencil Printer on Stenciline</a>
+        <a class="btn" href="https://stenciline.com/tattoo-stencils/">396 Free Printable Tattoo Stencils</a>
+        <a class="btn" href="https://github.com/stenciline/stencil-print-tiler">GitHub Source</a>
+        <a class="btn" href="https://www.npmjs.com/package/stencil-print-tiler">npm Package</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Multi-Sheet Stencil Tiling Calculator</h2>
+        <div class="row2">
+          <div>
+            <label for="w">Design Width</label>
+            <input id="w" type="number" value="32" min="1" max="200" step="0.5" />
+          </div>
+          <div>
+            <label for="h">Design Height</label>
+            <input id="h" type="number" value="44" min="1" max="200" step="0.5" />
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="unit">Unit</label>
+            <select id="unit">
+              <option value="cm" selected>Centimetres (cm)</option>
+              <option value="in">Inches (in)</option>
+              <option value="mm">Millimetres (mm)</option>
+            </select>
+          </div>
+          <div>
+            <label for="paper">Paper / Thermal Sheet</label>
+            <select id="paper">
+              <option value="a4" selected>A4 (210 &times; 297 mm)</option>
+              <option value="letter">US Letter (8.5 &times; 11 in)</option>
+              <option value="legal">Thermal Extra Long (8.5 &times; 14 in)</option>
+            </select>
+          </div>
+        </div>
+        <div class="row2">
+          <div>
+            <label for="margin">Margin (mm)</label>
+            <input id="margin" type="number" value="10" min="0" max="40" />
+          </div>
+          <div>
+            <label for="overlap">Glue Overlap (mm)</label>
+            <input id="overlap" type="number" value="8" min="0" max="30" />
+          </div>
+        </div>
+        <div id="planOut" class="stat"></div>
+        <div id="tileGrid" class="sheet-preview"></div>
+      </section>
+
+      <section class="card">
+        <h2>2. Thermal Line-Width Check &amp; 50 mm Ruler</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:0;">
+          Spirit and thermal carbon transfer paper typically drop outlines thinner than <code>0.5 mm</code>. Verify your printed stroke width before running thermal sheets.
+        </p>
+        <div class="row2">
+          <div>
+            <label for="strokePx">Stroke Width (px)</label>
+            <input id="strokePx" type="number" value="4" min="0.5" step="0.5" />
+          </div>
+          <div>
+            <label for="imgPx">Artwork Width (px)</label>
+            <input id="imgPx" type="number" value="1200" min="100" step="50" />
+          </div>
+        </div>
+        <label for="targetCm">Printed Width (cm)</label>
+        <input id="targetCm" type="number" value="18" min="1" max="100" step="0.5" />
+        <div id="lineOut" class="stat"></div>
+
+        <h2 style="margin-top:20px;">50 mm Physical Verification Ruler SVG</h2>
+        <div id="rulerBox" class="ruler-box"></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:0;">
+          Want one-click 300 DPI tiled PDF export, browser-local photo tracing, and body sizing preview? Try
+          <a href="https://stenciline.com/stencil">Stenciline Photo-to-Stencil Tracer</a> or
+          <a href="https://stenciline.com/print">True-Size Print Tiler</a> (free, no account, no watermark).
+        </p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Install via npm</h2>
+      <pre class="stat" style="margin-top:0;">npm install stencil-print-tiler</pre>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:0;">
+        Read the full <a href="https://stenciline.com/faq">true-size printing &amp; 50 mm scale check FAQ</a> or browse <a href="https://stenciline.com/">Stenciline</a> for free tattoo stencil preparation workflows.
+      </p>
+    </section>
+
+    <footer>
+      MIT License &copy; 2026 <a href="https://stenciline.com">Stenciline</a> &middot; Contact: support@stenciline.com
+    </footer>
+  </div>
+
+  <script type="module">
+    const MM_PER_INCH = 25.4;
+    const PAPERS = {
+      a4: { name: "A4", widthMm: 210, heightMm: 297 },
+      letter: { name: "US Letter", widthMm: 215.9, heightMm: 279.4 },
+      legal: { name: "Thermal 8.5x14", widthMm: 215.9, heightMm: 355.6 },
+    };
+    const r2 = (n) => Math.round(n * 100) / 100;
+    const toMm = (v, u) => (u === "cm" ? v * 10 : u === "in" ? v * MM_PER_INCH : v);
+    const toPx = (mm) => Math.round((mm / MM_PER_INCH) * 300);
+
+    function calc(wMm, hMm, paperKey, marginMm, overlapMm) {
+      const p = PAPERS[paperKey];
+      const run = (ori) => {
+        const sw = ori === "landscape" ? Math.max(p.widthMm, p.heightMm) : Math.min(p.widthMm, p.heightMm);
+        const sh = ori === "landscape" ? Math.min(p.widthMm, p.heightMm) : Math.max(p.widthMm, p.heightMm);
+        const pw = sw - marginMm * 2;
+        const ph = sh - marginMm * 2;
+        const cols = wMm <= pw ? 1 : 1 + Math.ceil((wMm - pw) / Math.max(1, pw - overlapMm));
+        const rows = hMm <= ph ? 1 : 1 + Math.ceil((hMm - ph) / Math.max(1, ph - overlapMm));
+        return { ori, sw, sh, pw, ph, cols, rows, total: cols * rows };
+      };
+      const a = run("portrait");
+      const b = run("landscape");
+      return b.total < a.total ? b : a;
+    }
+
+    function buildRulerSvg() {
+      const padX = 2, len = 50, step = 5, w = len + padX * 2, h = 12;
+      const ticks = [];
+      for (let x = 0; x <= len; x += step) {
+        const pos = padX + x;
+        const th = x % 10 === 0 ? 4.2 : 2.4;
+        ticks.push(`<line x1="${pos}" y1="6.5" x2="${pos}" y2="${r2(6.5 - th)}" stroke="#000" stroke-width="0.3" />`);
+      }
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}"><line x1="${padX}" y1="6.5" x2="${padX + len}" y2="6.5" stroke="#000" stroke-width="0.35" />${ticks.join("")}<text x="${padX}" y="10.5" font-family="sans-serif" font-size="2.6" fill="#000">50 mm true-scale check (100%, no Fit-to-Page)</text></svg>`;
+    }
+
+    function update() {
+      const wMm = toMm(Number(document.getElementById("w").value) || 30, document.getElementById("unit").value);
+      const hMm = toMm(Number(document.getElementById("h").value) || 40, document.getElementById("unit").value);
+      const paper = document.getElementById("paper").value;
+      const margin = Math.max(0, Number(document.getElementById("margin").value) || 0);
+      const overlap = Math.max(0, Number(document.getElementById("overlap").value) || 0);
+      const plan = calc(wMm, hMm, paper, margin, overlap);
+
+      document.getElementById("planOut").textContent =
+        `Recommended: ${plan.cols}x${plan.rows} = ${plan.total} sheet(s) (${plan.ori})\n` +
+        `Design: ${r2(wMm)} x ${r2(hMm)} mm (${toPx(wMm)} x ${toPx(hMm)} px @ 300 DPI)\n` +
+        `Printable area/sheet: ${r2(plan.pw)} x ${r2(plan.ph)} mm`;
+
+      const grid = document.getElementById("tileGrid");
+      grid.style.gridTemplateColumns = `repeat(${Math.min(plan.cols, 6)}, 1fr)`;
+      grid.innerHTML = "";
+      for (let r = 0; r < Math.min(plan.rows, 6); r++) {
+        for (let c = 0; c < Math.min(plan.cols, 6); c++) {
+          const el = document.createElement("div");
+          el.className = "tile";
+          el.textContent = `${String.fromCharCode(65 + r)}${c + 1}`;
+          grid.appendChild(el);
+        }
+      }
+
+      const spx = Number(document.getElementById("strokePx").value) || 1;
+      const ipx = Number(document.getElementById("imgPx").value) || 1000;
+      const tmm = (Number(document.getElementById("targetCm").value) || 15) * 10;
+      const lmm = r2((spx / ipx) * tmm);
+      const safe = lmm >= 0.5;
+      document.getElementById("lineOut").innerHTML =
+        `Printed line width: <strong>${lmm} mm</strong> — ` +
+        `<span class="${safe ? "ok" : "warn"}">${safe ? "PASS (>= 0.5 mm thermal-safe)" : "TOO THIN (< 0.5 mm, risk of thermal dropout)"}</span>`;
+    }
+
+    document.getElementById("rulerBox").innerHTML = buildRulerSvg();
+    ["w", "h", "unit", "paper", "margin", "overlap", "strokePx", "imgPx", "targetCm"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", update);
+      document.getElementById(id).addEventListener("change", update);
+    });
+    update();
+  </script>
+</body>
+</html>
