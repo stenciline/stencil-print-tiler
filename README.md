@@ -68,8 +68,18 @@ const rulerSvg = buildCalibrationRulerSvg({ lengthMm: 50, tickStepMm: 5 });
 
 - **True-Size Stencil Printer & Multi-Sheet Tiler (Free, No Account)**: [https://stenciline.com/print](https://stenciline.com/print)
 - **Browser-Local Photo-to-Stencil Line Tracer**: [https://stenciline.com/stencil](https://stenciline.com/stencil)
-- **396 Free Printable 300 DPI Practice Tattoo Stencils**: [https://stenciline.com/tattoo-stencils/](https://stenciline.com/tattoo-stencils/)
+- **Tattoo Font & Curved Lettering Generator (21 Fonts)**: [https://stenciline.com/lettering](https://stenciline.com/lettering)
+- **406 Free Printable 300 DPI Practice Tattoo Stencils**: [https://stenciline.com/tattoo-stencils/](https://stenciline.com/tattoo-stencils/)
 - **Printing & Scale Verification FAQ**: [https://stenciline.com/faq](https://stenciline.com/faq)
+
+## Guides, Demos & Community Profiles
+
+- **Interactive Browser Demo (GitHub Pages)**: [https://stenciline.github.io/stencil-print-tiler/](https://stenciline.github.io/stencil-print-tiler/)
+- **Printable Scaling & 50 mm Calibration Guide (Google Sites)**: [https://sites.google.com/view/stenciline-print-guide](https://sites.google.com/view/stenciline-print-guide)
+- **Thermal Transfer Printing Walkthrough (Blog)**: [https://stenciline.blogspot.com/2026/12/how-to-print-oversized-tattoo-stencils.html](https://stenciline.blogspot.com/2026/12/how-to-print-oversized-tattoo-stencils.html)
+- **Why Tattoo Stencils Fail on Thermal Paper (Substack)**: [https://stenciline.substack.com/p/why-tattoo-stencils-fail-on-thermal](https://stenciline.substack.com/p/why-tattoo-stencils-fail-on-thermal)
+- **Quick Links Hub (Beacons)**: [https://beacons.ai/stenciline](https://beacons.ai/stenciline)
+- **Product Listings & Profiles**: [Indie Hackers](https://www.indiehackers.com/product/stenciline) · [SaaSHub](https://www.saashub.com/stenciline) · [Product Hunt](https://www.producthunt.com/products/stenciline) · [AppRater](https://apprater.net/a/stenciline) · [Trustpilot](https://www.trustpilot.com/review/stenciline.com)
 
 ## License
 
