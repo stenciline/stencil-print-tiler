@@ -74,6 +74,7 @@ const rulerSvg = buildCalibrationRulerSvg({ lengthMm: 50, tickStepMm: 5 });
 
 ## Guides, Demos & Community Profiles
 
+- **Curved Tattoo Lettering & True-Millimeter Arc Math (Hashnode)**: [https://stenciline.hashnode.dev/why-curved-tattoo-lettering-distorts-on-thermal-paper-and-how-true-millimeter-arc-math-fixes-it](https://stenciline.hashnode.dev/why-curved-tattoo-lettering-distorts-on-thermal-paper-and-how-true-millimeter-arc-math-fixes-it)
 - **Interactive Browser Demo (GitHub Pages)**: [https://stenciline.github.io/stencil-print-tiler/](https://stenciline.github.io/stencil-print-tiler/)
 - **Printable Scaling & 50 mm Calibration Guide (Google Sites)**: [https://sites.google.com/view/stenciline-print-guide](https://sites.google.com/view/stenciline-print-guide)
 - **Thermal Transfer Printing Walkthrough (Blog)**: [https://stenciline.blogspot.com/2026/12/how-to-print-oversized-tattoo-stencils.html](https://stenciline.blogspot.com/2026/12/how-to-print-oversized-tattoo-stencils.html)
